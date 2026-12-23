@@ -1,23 +1,4 @@
 const $=s=>document.querySelector(s);
-const wave=$('#wave');
-// A pair of signal ribbons. The center stays clear for the paper title.
-for (const side of [0,1]) {
- const group=document.createElementNS(wave.namespaceURI,'g');
- if(side) group.setAttribute('transform','translate(1440 0) scale(-1 1)');
- for(let i=0;i<88;i++){
-  const t=i/87;
-  const line=document.createElementNS(wave.namespaceURI,'path');
-  const y=side?340-227*t:106+219*t;
-  const middle=side?60+260*t:370-238*t;
-  line.setAttribute('d','M -20 '+y+' C 112 '+(y+(side?-140:140))+' 151 '+middle+' 252 '+(middle*.77+56)+' S 365 240 465 218');
-  line.setAttribute('stroke','hsl('+(side?246-56*t:201+48*t)+' 91% 63%)');
-  line.setAttribute('fill','none');
-  line.setAttribute('stroke-width','1.1');
-  line.setAttribute('opacity','.55');
-  group.append(line);
- }
- wave.append(group);
-}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#nav').classList.contains('open')){$('#menu').click();$('#menu').focus()}});
 $('#menu').onclick=()=>$('#menu').setAttribute('aria-expanded',$('#nav').classList.toggle('open'));
 $('#nav').onclick=()=>{$('#nav').classList.remove('open');$('#menu').setAttribute('aria-expanded','false')};
