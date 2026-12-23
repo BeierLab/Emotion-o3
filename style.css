@@ -1,7 +1,7 @@
 /* Token definitions from dickwu/apple-design-skill, see assets/apple-design-license.txt */
 /* ---------- Tokens: modo claro (padrão) ---------- */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
   /* Fundos semânticos */
   --bg: #ffffff;                    /* systemBackground */
@@ -23,7 +23,7 @@
   --fill-2: rgba(120, 120, 128, 0.12);
   --switch-off: #e9e9eb;
   --segment-selected: #ffffff;
-  --segment-track: rgba(118, 118, 128, 0.12);
+  --segment-track: #fff;
 
   /* Cores de sistema (azul, vermelho e laranja com os valores da Apple de antes de junho de 2025) */
   --accent: #007aff;
@@ -75,47 +75,10 @@
   --dur-fast: 0.15s;
 }
 
-/* ---------- Tokens: modo escuro (automático) ---------- */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #000000;
-    --bg-2: #1c1c1e;
-    --bg-grouped: #000000;
-    --bg-cell: #1c1c1e;
-    --bg-elevated: #1c1c1e;
-    --label: #ffffff;
-    --label-2: rgba(235, 235, 245, 0.6);
-    --label-3: rgba(235, 235, 245, 0.3);
-    --label-4: rgba(235, 235, 245, 0.16);
-    --placeholder: rgba(235, 235, 245, 0.6);
-    --separator: rgba(84, 84, 88, 0.6);
-    --fill: rgba(120, 120, 128, 0.36);
-    --fill-2: rgba(120, 120, 128, 0.24);
-    --switch-off: #39393d;
-    --segment-selected: #636366;
-    --segment-track: rgba(118, 118, 128, 0.24);
-    --accent: #0a84ff;
-    --accent-fill: #0974df;
-    --accent-text: #3f9eff;
-    --red: #ff453a;
-    --red-fill: #d83b31;
-    --green: #30d158;
-    --orange: #ff9f0a;
-    --gray: #8e8e93;
-    --glass-bg: rgba(30, 30, 32, 0.55);
-    --glass-border: rgba(255, 255, 255, 0.12);
-    --glass-highlight: rgba(255, 255, 255, 0.12);
-  }
-}
-
 :root{
- --ink:#1d1d1f;--muted:#56565f;--surface:#f5f5f7;--line:#dcdce2;
+ --ink:#1d1d1f;--muted:#56565f;--surface:#fff;--line:#dcdce2;
  --blue:#005bbf;--ice:#e0edff;--sound:#884000;--peach:#ffead6;
- --bar:#ffffffe8;--space:clamp(3.5rem,7vw,7rem);
-}
-@media(prefers-color-scheme:dark){
- :root{--ink:#f5f5f7;--muted:#b8b8c1;--surface:#161618;--line:#38383d;
- --blue:#82c2ff;--ice:#163355;--sound:#ffbb80;--peach:#452d1a;--bar:#101012ed}
+ --bar:#fff;--space:clamp(3.5rem,7vw,7rem);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:5rem}
@@ -300,7 +263,7 @@ video{width:100%;height:100%;display:block;cursor:pointer}
 #scores tr:not(.category) th:first-child{border-right:1px solid var(--line)}
 #scores tbody tr:not(.ours){background:var(--bg-cell)}
 #scores .ours th{background:var(--ice)}
-#scores tbody tr:not(.category):hover td{background:var(--fill-2)}
+#scores tbody tr:not(.category):hover td{background:#f4f9ff}
 #scores .scroll{border-radius:14px;border:1px solid var(--line)}
 #results+.block{padding-block:24px}
 @media(max-width:960px){
@@ -396,7 +359,8 @@ video{width:100%;height:100%;display:block;cursor:pointer}
 .diagram img{height:auto}
 .dataset-grid{display:grid;grid-template-columns:1fr 1.12fr;gap:4%;align-items:center;margin:36px 0 42px}
 .dataset-grid .diagram{margin:0;padding:12px}
-.facts article+article{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.facts{display:grid;gap:12px}
+.facts article{padding:16px 20px;border:1px solid var(--line);border-radius:18px}
 .facts h3,.phases h3{font-size:1.14rem;line-height:1.3;letter-spacing:-.02em}
 .facts p,.phases p{font-size:1rem;line-height:1.5;margin-top:7px;text-wrap:pretty}
 #comparison{margin-bottom:16px}
@@ -409,7 +373,7 @@ video{width:100%;height:100%;display:block;cursor:pointer}
 #benchmark tbody tr:last-child>*{border-bottom:0}
 #benchmark [aria-label="No"]{color:var(--muted)}
 .phases{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
-.phases article{padding:24px;background:var(--surface);border-radius:18px}
+.phases article{border:1px solid var(--line);padding:24px;background:var(--surface);border-radius:18px}
 .phases span{color:var(--blue);font-variant-numeric:tabular-nums;margin-right:6px}
 #method h2,#ablations h2{font-size:clamp(1.8rem,3.6vw,3rem);line-height:1.14;overflow-wrap:anywhere}
 #results h2{font-size:clamp(2.1rem,4vw,3.55rem)}
@@ -419,3 +383,7 @@ video{width:100%;height:100%;display:block;cursor:pointer}
  .phases article{padding:18px}
  #benchmark :is(th,td){font-size:.81rem}
 }
+
+.actions>:not(.paper),.switch,#copy,pre{border:1px solid var(--line)}
+.switch button:is([aria-pressed=true],[aria-selected=true]){box-shadow:inset 0 0 0 1.5px var(--blue);color:var(--blue)}
+#benchmark .block,#method .block,#results .block,#ablations{padding-block:calc(var(--space)*.62)}

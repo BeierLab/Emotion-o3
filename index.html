@@ -43,9 +43,9 @@
 <div class="label">Dataset</div><h2>MEG-Bench</h2>
 <div class="dataset-grid">
 <div class="facts">
-<article><h3>1,005 emotion labels in training · 244 in testing</h3><p>MEG-Bench covers six categories each of visual and audio emotion cues.</p></article>
-<article><h3>2,986 training samples · 309 test samples</h3><p>The training split contains 12,167 emotion primitives, including 6,958 visual and 5,209 audio primitives, while the test split contains 1,254 primitives, including 858 visual and 396 audio primitives.</p></article>
-<article><h3>Expert-verified annotations</h3><p>Six human annotators manually inspect every sample in both splits of MEG-Bench. They verify the semantic validity, the accuracy of temporal intervals, and the spatial alignment of bounding boxes.</p></article>
+<article><h3>12 cue categories</h3><p>Six visual categories and six audio categories.</p></article>
+<article><h3>13,421 emotion primitives</h3><p>2,986 training samples and 309 test samples.</p></article>
+<article><h3>Human verification</h3><p>Six annotators check cue descriptions, temporal intervals and bounding boxes for every sample.</p></article>
 </div>
 <a class="diagram" href="assets/dataset_overview.pdf" target="_blank" rel="noopener"><img src="assets/dataset_overview.svg" width="480" height="340.08" alt="Visual and audio cue categories and the distribution of emotion primitive counts in both splits"></a>
 </div>
@@ -105,7 +105,7 @@
 <tr class="ours"><th scope="row">Emotion-o3</th><td>3B</td><td><span>85.71</span></td><td><u>84.72</u></td><td><span>86.46</span></td><td><span>84.68</span></td><td><span>83.60</span></td><td><span>90.32</span></td><td><span>60.87</span></td><td><span>75.19</span></td><td><span>65.01</span></td><td><span>79.62</span></td></tr>
 <tr class="ours"><th scope="row">Emotion-o3</th><td>7B</td><td><b>87.25</b></td><td><span>83.64</span></td><td><u>88.37</u></td><td><b>87.59</b></td><td><b>87.94</b></td><td><u>91.52</u></td><td><u>62.12</u></td><td><u>77.85</u></td><td><u>66.60</u></td><td><b>81.43</b></td></tr></tbody></table></div><p class="fine">† Reproduced results.</p></section></div></div></section>
 <section id="ablations" class="study"><div class="wrap">
-<div class="label"><a href="assets/Emotion-o3.pdf#page=7" target="_blank">Ablation ↗</a></div><h2>Overlays improve temporal grounding.<br> Observations improve emotion recognition.</h2>
+<div class="label"><a href="assets/Emotion-o3.pdf#page=7" target="_blank">Ablation ↗</a></div><h2>Why Emotion-o3 works</h2>
 <div class="study-tabs switch" role="tablist" aria-label="Ablation studies"><button type="button" role="tab" id="study-0" aria-controls="analysis-0" aria-selected="true" tabindex="0">Evidence</button><button type="button" role="tab" id="study-1" aria-controls="analysis-1" aria-selected="false" tabindex="-1">Training</button><button type="button" role="tab" id="study-2" aria-controls="analysis-2" aria-selected="false" tabindex="-1">Inference</button></div>
 <article class="study-card" role="tabpanel" id="analysis-0" aria-labelledby="study-0">
 <h3>Evidence representation <a href="assets/Emotion-o3.pdf#page=7" target="_blank">Table 4 ↗</a></h3>
