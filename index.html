@@ -9,7 +9,7 @@
 <body id="top">
 <header><div class="bar"><a class="brand" href="#top"><img width="31" height="31" alt="" src="assets/mark.svg">Emotion-o3</a>
 <button id="menu" aria-expanded="false" aria-controls="nav">Menu <span aria-hidden="true">☰</span></button>
-<nav id="nav"><a href="#example">Demo</a><a href="#method">Method</a><a href="#benchmark">MEG-Bench</a><a href="#results">Results</a><a href="#ablations">Ablations</a><a href="#cases">Cases</a><a href="#citation">Citation</a></nav></div></header>
+<nav id="nav"><a href="#example">Demo</a><a href="#benchmark">MEG-Bench</a><a href="#method">Method</a><a href="#results">Results</a><a href="#ablations">Ablations</a><a href="#cases">Cases</a><a href="#citation">Citation</a></nav></div></header>
 <main>
 <section class="hero" aria-label="Emotion-o3 paper">
 <svg id="wave" aria-hidden="true" viewBox="0 0 1440 450" preserveAspectRatio="none"></svg>
@@ -24,9 +24,8 @@
 <a href="#citation"><svg viewBox="0 0 24 24"><path d="M3 5h7v7l-4 7H3l3-7H3zM15 5h7v7l-4 7h-3l3-7h-3z"/></svg>BibTeX</a>
 </div></div></section>
 <section class="wrap overview">
-<p class="tldr"><strong>TL;DR</strong> Textual reasoning alone makes emotion evidence difficult to verify and revisit. Emotion-o3 grounds emotional cues in time and space, allowing models to revisit the original audiovisual evidence before inferring emotions.</p>
-<figure><a href="assets/figure1.png" target="_blank" aria-label="Open Figure 1 at full size"><img src="assets/figure1.png" width="2200" height="1006" alt="Figure 1. Timed visual and acoustic cues, a comparison of textual reasoning and Emotion-o3, and performance on MEG-Bench and MER-UniBench."></a>
-<figcaption>Figure 1 · Emotion primitives, reasoning traces and benchmark results. <a href="#example">Play the clip ↓</a></figcaption></figure></section>
+<p class="tldr"><strong>TL;DR</strong> Multimodal emotion reasoning increasingly relies on textual chain-of-thought to interpret audiovisual cues, yet the lack of explicit spatiotemporal references makes the evidence difficult to verify or revisit. By explicitly grounding textual claims in the original audiovisual input, <b>emotion primitives</b> enable models to verify, revisit, and jointly reason over distributed emotion cues.</p>
+<figure><a class="teaser" href="assets/teaser4.pdf" target="_blank" rel="noopener"><img src="assets/teaser4.svg" width="1212" height="553.92" alt="Emotion primitives, textual reasoning and Emotion-o3 predictions on MEG-Bench and MER-UniBench"></a></figure></section>
 <section id="example" class="wrap demo">
 <h2 class="label">Interactive demo</h2>
 <div class="film">
@@ -40,15 +39,38 @@
 <button id="expand" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
 </div></div>
 </section>
-<section id="method" class="band"><div class="wrap block"><div class="label">Method · EOI-CoT</div><h2>Explore, observe, infer.</h2>
-<p class="lead">Emotion-o3 locates cues in the full clip, retrieves image crops and audio segments, then predicts emotions from those observations in a fresh context.</p>
-<a class="diagram" href="assets/eoi-cot.png" target="_blank"><img src="assets/eoi-cot.png" alt="Training diagram. The policy explores the clip, retrieves crops and audio, and earns answer and format rewards."></a>
+<section id="benchmark" class="band"><div class="wrap block">
+<div class="label">Dataset</div><h2>MEG-Bench</h2>
+<div class="dataset-grid">
+<div class="facts">
+<article><h3>1,005 emotion labels in training · 244 in testing</h3><p>MEG-Bench covers six categories each of visual and audio emotion cues.</p></article>
+<article><h3>2,986 training samples · 309 test samples</h3><p>The training split contains 12,167 emotion primitives, including 6,958 visual and 5,209 audio primitives, while the test split contains 1,254 primitives, including 858 visual and 396 audio primitives.</p></article>
+<article><h3>Expert-verified annotations</h3><p>Six human annotators manually inspect every sample in both splits of MEG-Bench. They verify the semantic validity, the accuracy of temporal intervals, and the spatial alignment of bounding boxes.</p></article>
+</div>
+<a class="diagram" href="assets/dataset_overview.pdf" target="_blank" rel="noopener"><img src="assets/dataset_overview.svg" width="480" height="340.08" alt="Visual and audio cue categories and the distribution of emotion primitive counts in both splits"></a>
+</div>
+<h3 id="comparison">Comparison of emotion datasets</h3>
+<div class="scroll" role="region" tabindex="0" aria-labelledby="comparison"><table>
+<thead><tr><th rowspan="2">Dataset</th><th rowspan="2">Usage</th><th colspan="2">Modality</th><th colspan="2">Grounding</th><th rowspan="2">Faithful</th><th rowspan="2">#Samples</th><th rowspan="2">#Emotions</th></tr>
+<tr><th>Video</th><th>Audio</th><th>Temporal</th><th>Spatial</th></tr></thead>
+<tbody><tr><th scope="row">MERR-Coarse</th><td>Train</td><td><span aria-label="Yes">✓</span></td><td><span aria-label="Yes">✓</span></td><td><span aria-label="No">×</span></td><td><span aria-label="No">×</span></td><td><span aria-label="No">×</span></td><td>28,618</td><td>113</td></tr>
+<tr><th scope="row">MERR-Fine</th><td>Train</td><td><span aria-label="Yes">✓</span></td><td><span aria-label="Yes">✓</span></td><td><span aria-label="No">×</span></td><td><span aria-label="No">×</span></td><td><span aria-label="No">×</span></td><td>4,487</td><td>484</td></tr>
+<tr><th scope="row">MER-Caption+</th><td>Train</td><td><span aria-label="Yes">✓</span></td><td><span aria-label="Yes">✓</span></td><td><span aria-label="No">×</span></td><td><span aria-label="No">×</span></td><td><span aria-label="No">×</span></td><td>31,327</td><td>1,972</td></tr>
+<tr><th scope="row">OV-MERD+</th><td>Test</td><td><span aria-label="Yes">✓</span></td><td><span aria-label="Yes">✓</span></td><td><span aria-label="No">×</span></td><td><span aria-label="No">×</span></td><td><span aria-label="No">×</span></td><td>532</td><td>236</td></tr>
+<tr><th scope="row">VQAU-Bench</th><td>Test</td><td><span aria-label="Yes">✓</span></td><td><span aria-label="Yes">✓</span></td><td><span aria-label="Yes">✓</span></td><td><span aria-label="No">×</span></td><td><span aria-label="No">×</span></td><td>2,976</td><td>13</td></tr>
+<tr><th scope="row">DAR</th><td>Test</td><td><span aria-label="Yes">✓</span></td><td><span aria-label="No">×</span></td><td><span aria-label="Yes">✓</span></td><td><span aria-label="No">×</span></td><td><span aria-label="No">×</span></td><td>1,441</td><td>27</td></tr>
+<tr class="ours"><th scope="row">MEG-Bench-Train</th><td>Train</td><td><span aria-label="Yes">✓</span></td><td><span aria-label="Yes">✓</span></td><td><span aria-label="Yes">✓</span></td><td><span aria-label="Yes">✓</span></td><td><span aria-label="Yes">✓</span></td><td>2,986</td><td>1,005</td></tr>
+<tr class="ours"><th scope="row">MEG-Bench-Test</th><td>Test</td><td><span aria-label="Yes">✓</span></td><td><span aria-label="Yes">✓</span></td><td><span aria-label="Yes">✓</span></td><td><span aria-label="Yes">✓</span></td><td><span aria-label="Yes">✓</span></td><td>309</td><td>244</td></tr>
+</tbody></table></div></div></section>
+<section id="method"><div class="wrap block"><div class="label">Method · EOI-CoT</div><h2>Exploration–Observation–Inference<br> Chain-of-Thought</h2>
+<div class="phases">
+<article><h3><span>01</span> Exploration</h3><p>identifies emotion cues and their grounding from the full audiovisual input.</p></article>
+<article><h3><span>02</span> Observation</h3><p>acquires the corresponding video crop or audio segment.</p></article>
+<article><h3><span>03</span> Inference</h3><p>jointly interprets the cue descriptions and observations to predict emotions.</p></article>
+</div>
+<a class="diagram" href="assets/method2.pdf" target="_blank" rel="noopener"><img src="assets/method2.svg" width="762.95999" height="139.92" alt="Emotion-o3 training with Exploration–Observation–Inference Chain-of-Thought (EOI-CoT)"></a>
 </div></section>
-<section class="wrap block split" id="benchmark"><div><div class="label">Dataset</div><h2>MEG-Bench</h2><p>3,295 clips with human-verified cue descriptions, time intervals and visual boxes.</p><table><thead><tr><th>Split</th><th>Clips</th><th>Visual cues</th><th>Audio cues</th></tr></thead>
-<tbody><tr><th>Train</th><td>2,986</td><td>6,958</td><td>5,209</td></tr><tr><th>Test</th><td>309</td><td>858</td><td>396</td></tr></tbody></table>
-<p class="fine">Training clips come from MER-Caption+ and test clips from OV-MERD+.</p></div>
-<a href="assets/meg-bench.png" target="_blank"><img src="assets/meg-bench.png" alt="Distribution of visual and acoustic categories and numbers of cues per clip in both splits"></a></section>
-<section id="results" class="band"><div class="wrap block"><div class="label">Results</div><h2>Benchmark results</h2>
+<section id="results" class="band"><div class="wrap block"><div class="label">Results</div><h2>More precise grounding.<br> More accurate emotion prediction.</h2>
 <div class="switch" role="group" aria-label="Select benchmark"><button aria-pressed="true">MEG-Bench</button><button aria-pressed="false">MER-UniBench</button></div>
 <div id="scores"><p class="key">Scores (%) · <b>Best</b> · <u>Second best</u><span id="more"> · Scroll horizontally for all columns →</span></p><section class="panel"><div class="scroll" tabindex="0" role="region" aria-label="Table 2"><table><thead><tr><th rowspan="2">Model</th><th rowspan="2">Params</th><th colspan="1">Answer</th><th colspan="3">Temporal grounding</th><th colspan="3">Spatial grounding</th><th colspan="1">Joint</th></tr><tr><th>Acc.</th><th>Mean tIoU</th><th>tR@0.1</th><th>tR@0.5</th><th>Mean sIoU</th><th>sR@0.1</th><th>sR@0.5</th><th>Faithfulness</th></tr></thead><tbody><tr class="category"><th colspan="10">Closed-source models</th></tr>
 <tr><th scope="row">Qwen3.8-Omni-Flash</th><td>—</td><td><span>68.28</span></td><td><span>54.72</span></td><td><span>90.33</span></td><td><u>51.36</u></td><td><span>14.08</span></td><td><span>44.02</span></td><td><span>3.26</span></td><td><span>15.53</span></td></tr>
@@ -62,11 +84,9 @@
 <tr><th scope="row">Open-o3-Video</th><td>7B</td><td><span>48.87</span></td><td><span>24.93</span></td><td><span>68.39</span></td><td><span>15.52</span></td><td><span>10.23</span></td><td><span>41.01</span></td><td><span>0.72</span></td><td><span>3.24</span></td></tr>
 <tr><th scope="row">MiniCPM-o-4.5</th><td>9B</td><td><span>51.13</span></td><td><span>31.79</span></td><td><span>56.94</span></td><td><span>27.27</span></td><td><span>7.83</span></td><td><span>29.10</span></td><td><span>2.24</span></td><td><span>2.59</span></td></tr>
 <tr class="ours"><th scope="row">Emotion-o3</th><td>3B</td><td><span>67.31</span></td><td><b>55.75</b></td><td><u>94.10</u></td><td><span>49.43</span></td><td><u>30.59</u></td><td><b>63.35</b></td><td><u>31.87</u></td><td><b>25.57</b></td></tr>
-<tr class="ours"><th scope="row">Emotion-o3</th><td>7B</td><td><u>73.79</u></td><td><u>55.14</u></td><td><span>89.22</span></td><td><b>52.63</b></td><td><b>36.03</b></td><td><span>60.45</span></td><td><b>42.37</b></td><td><u>23.62</u></td></tr></tbody></table></div><p class="fine">Table 2 · IoU and recall use correctly answered clips. Spatiotemporal faithfulness covers all 309 test clips.</p><div id="grounding" class="plots">
-<figure><a href="assets/grounding_radars.png" target="_blank" rel="noopener" aria-label="Open Figure 4 at full size"><img width="2000" height="1222" src="assets/grounding_radars.png" alt="Radar charts comparing five models across six visual and six acoustic cue categories."></a>
-<figcaption><span>Figure 4</span><h3>Grounding performance across categories</h3>Category-wise performance on MEG-Bench. Scores are normalized to Emotion-o3-7B within each category.</figcaption></figure>
-<figure><a href="assets/evidence_quality.png" target="_blank" rel="noopener" aria-label="Open Figure 5 at full size"><img width="2000" height="1076" src="assets/evidence_quality.png" alt="Recall increases from 74.0% to 79.5% across temporal IoU bins and from 64.4% to 79.4% across spatial IoU bins."></a>
-<figcaption><span>Figure 5</span><h3>Grounding quality and emotion prediction</h3>Emotion prediction recall at different grounding performance levels, measured by (a) mean tIoU, and (b) mean sIoU. Higher grounding performance is associated with more accurate emotion prediction.</figcaption></figure>
+<tr class="ours"><th scope="row">Emotion-o3</th><td>7B</td><td><u>73.79</u></td><td><u>55.14</u></td><td><span>89.22</span></td><td><b>52.63</b></td><td><b>36.03</b></td><td><span>60.45</span></td><td><b>42.37</b></td><td><u>23.62</u></td></tr></tbody></table></div><div id="grounding" class="plots">
+<figure><a class="plot" href="assets/grounding_radars.pdf" target="_blank" rel="noopener"><img src="assets/grounding_radars.svg" width="416.01377" height="243.32079" alt="Grounding performance across categories"></a><figcaption><h3>Grounding performance across categories</h3></figcaption></figure>
+<figure><a class="plot" href="assets/evidence_quality.pdf" target="_blank" rel="noopener"><img src="assets/evidence_quality.svg" width="232.25518" height="114.39964" alt="Grounding quality and emotion prediction"></a><figcaption><h3>Grounding quality and emotion prediction</h3></figcaption></figure>
 </div></section><section class="panel" hidden><div class="scroll" tabindex="0" role="region" aria-label="Table 3"><table><thead><tr><th rowspan="2">Model</th><th rowspan="2">Params</th><th colspan="4">Sentiment analysis</th><th colspan="4">Basic emotion recognition</th><th colspan="1">Fine-grained</th><th colspan="1">Overall</th></tr><tr><th>MOSI</th><th>MOSEI</th><th>SIMS</th><th>SIMSv2</th><th>MER23</th><th>MER24</th><th>MELD</th><th>IEMOCAP</th><th>OV-MERD+</th><th>Mean</th></tr></thead><tbody><tr><th scope="row">Qwen-Audio</th><td>7B</td><td><span>70.09</span></td><td><span>46.90</span></td><td><span>70.73</span></td><td><span>65.26</span></td><td><span>41.85</span></td><td><span>31.61</span></td><td><span>49.09</span></td><td><span>35.47</span></td><td><span>32.36</span></td><td><span>49.26</span></td></tr>
 <tr><th scope="row">SALMONN</th><td>7B</td><td><span>81.00</span></td><td><span>67.03</span></td><td><span>68.69</span></td><td><span>65.93</span></td><td><span>55.53</span></td><td><span>45.38</span></td><td><span>45.62</span></td><td><span>46.84</span></td><td><span>45.00</span></td><td><span>57.89</span></td></tr>
 <tr><th scope="row">VideoChat2</th><td>7B</td><td><span>66.84</span></td><td><span>54.32</span></td><td><span>69.49</span></td><td><span>70.66</span></td><td><span>33.67</span></td><td><span>54.50</span></td><td><span>36.64</span></td><td><span>48.70</span></td><td><span>39.21</span></td><td><span>52.67</span></td></tr>
@@ -83,9 +103,9 @@
 <tr><th scope="row">AffectGPT-RL†</th><td>7B</td><td><span>80.29</span></td><td><span>80.64</span></td><td><span>85.70</span></td><td><span>83.75</span></td><td><span>81.88</span></td><td><span>80.89</span></td><td><span>57.53</span></td><td><span>65.71</span></td><td><span>64.08</span></td><td><span>75.60</span></td></tr>
 <tr><th scope="row">Emotion-LLaMA v2</th><td>7B</td><td><u>86.96</u></td><td><b>86.15</b></td><td><span>86.35</span></td><td><u>87.42</u></td><td><span>76.72</span></td><td><span>86.90</span></td><td><span>48.61</span></td><td><b>83.60</b></td><td><span>64.00</span></td><td><span>78.52</span></td></tr>
 <tr class="ours"><th scope="row">Emotion-o3</th><td>3B</td><td><span>85.71</span></td><td><u>84.72</u></td><td><span>86.46</span></td><td><span>84.68</span></td><td><span>83.60</span></td><td><span>90.32</span></td><td><span>60.87</span></td><td><span>75.19</span></td><td><span>65.01</span></td><td><span>79.62</span></td></tr>
-<tr class="ours"><th scope="row">Emotion-o3</th><td>7B</td><td><b>87.25</b></td><td><span>83.64</span></td><td><u>88.37</u></td><td><b>87.59</b></td><td><b>87.94</b></td><td><u>91.52</u></td><td><u>62.12</u></td><td><u>77.85</u></td><td><u>66.60</u></td><td><b>81.43</b></td></tr></tbody></table></div><p class="fine">Table 3 · Mean across nine datasets. † Reproduced results.</p></section></div></div></section>
+<tr class="ours"><th scope="row">Emotion-o3</th><td>7B</td><td><b>87.25</b></td><td><span>83.64</span></td><td><u>88.37</u></td><td><b>87.59</b></td><td><b>87.94</b></td><td><u>91.52</u></td><td><u>62.12</u></td><td><u>77.85</u></td><td><u>66.60</u></td><td><b>81.43</b></td></tr></tbody></table></div><p class="fine">† Reproduced results.</p></section></div></div></section>
 <section id="ablations" class="study"><div class="wrap">
-<div class="label"><a href="assets/Emotion-o3.pdf#page=7" target="_blank">§5.4 ↗</a></div><h2>Ablation Studies and Analyses</h2>
+<div class="label"><a href="assets/Emotion-o3.pdf#page=7" target="_blank">Ablation ↗</a></div><h2>Overlays improve temporal grounding.<br> Observations improve emotion recognition.</h2>
 <div class="study-tabs switch" role="tablist" aria-label="Ablation studies"><button type="button" role="tab" id="study-0" aria-controls="analysis-0" aria-selected="true" tabindex="0">Evidence</button><button type="button" role="tab" id="study-1" aria-controls="analysis-1" aria-selected="false" tabindex="-1">Training</button><button type="button" role="tab" id="study-2" aria-controls="analysis-2" aria-selected="false" tabindex="-1">Inference</button></div>
 <article class="study-card" role="tabpanel" id="analysis-0" aria-labelledby="study-0">
 <h3>Evidence representation <a href="assets/Emotion-o3.pdf#page=7" target="_blank">Table 4 ↗</a></h3>
@@ -93,7 +113,7 @@
 <div class="scroll" tabindex="0" role="region" aria-label="Table 4. Evidence representation"><table><thead><tr><th rowspan="2">Setting</th><th colspan="3">Temporal</th><th colspan="3">Spatial</th></tr><tr><th scope="col">Mean</th><th scope="col">R@0.1</th><th scope="col">R@0.5</th><th scope="col">Mean</th><th scope="col">R@0.1</th><th scope="col">R@0.5</th></tr></thead><tbody><tr><th scope="row">Textual</th><td>45.56</td><td>73.33</td><td>45.76</td><td><b>34.85</b></td><td><b>63.93</b></td><td><b>36.61</b></td></tr>
 <tr><th scope="row">NV-CoT <a href="assets/Emotion-o3.pdf#page=11" target="_blank">[60]</a></th><td>44.70</td><td><b>88.73</b></td><td>46.20</td><td>15.00</td><td>49.17</td><td>3.31</td></tr>
 <tr><th scope="row">Timestamp <a href="assets/Emotion-o3.pdf#page=11" target="_blank">[52]</a></th><td>53.15</td><td>84.44</td><td>49.84</td><td>22.96</td><td>55.19</td><td>20.22</td></tr>
-<tr><th scope="row">Overlay <a href="assets/Emotion-o3.pdf#page=11" target="_blank">[46]</a></th><td><b>54.01</b></td><td>83.28</td><td><b>52.73</b></td><td>30.75</td><td>56.25</td><td>34.66</td></tr></tbody></table></div><p class="fine">Temporal input formats during SFT (%). Mean denotes mean IoU within each grounding group. Overlay leads in mean tIoU and tR@0.5. <b>Bold</b> marks the best score.</p>
+<tr><th scope="row">Overlay <a href="assets/Emotion-o3.pdf#page=11" target="_blank">[46]</a></th><td><b>54.01</b></td><td>83.28</td><td><b>52.73</b></td><td>30.75</td><td>56.25</td><td>34.66</td></tr></tbody></table></div>
 </article>
 <article class="study-card" role="tabpanel" id="analysis-1" aria-labelledby="study-1" hidden>
 <h3>Training strategies <a href="assets/Emotion-o3.pdf#page=8" target="_blank">Table 5 ↗</a></h3>
@@ -101,7 +121,7 @@
 <div class="scroll" tabindex="0" role="region" aria-label="Table 5. Training strategies"><table><thead><tr><th rowspan="2">Setting</th><th colspan="4">MER-UniBench</th><th colspan="4">MEG-Bench</th></tr><tr><th scope="col">Senti.</th><th scope="col">Basic</th><th scope="col">Fine</th><th scope="col">Mean</th><th scope="col">Acc.</th><th scope="col">tIoU</th><th scope="col">sIoU</th><th scope="col">Faithful</th></tr></thead><tbody><tr><th scope="row">Baseline</th><td>54.02</td><td>38.50</td><td>40.55</td><td>45.63</td><td>23.95</td><td>26.07</td><td>8.41</td><td>0.65</td></tr>
 <tr><th scope="row">+ SFT</th><td>76.35</td><td>48.53</td><td>54.56</td><td>61.56</td><td>49.51</td><td>54.01</td><td>30.75</td><td>16.83</td></tr>
 <tr><th scope="row">+ EOI-CoT (w/o O)</th><td>84.57</td><td>72.31</td><td><b>65.41</b></td><td>76.99</td><td><b>74.76</b></td><td>43.46</td><td><b>32.87</b></td><td>20.39</td></tr>
-<tr><th scope="row">+ EOI-CoT</th><td><b>85.39</b></td><td><b>77.50</b></td><td>65.01</td><td><b>79.62</b></td><td>67.31</td><td><b>55.75</b></td><td>30.59</td><td><b>25.57</b></td></tr></tbody></table></div><p class="fine">Training ablations (%). EOI-CoT leads in mean emotion score, mean tIoU and faithfulness. <b>Bold</b> marks the best scores.</p>
+<tr><th scope="row">+ EOI-CoT</th><td><b>85.39</b></td><td><b>77.50</b></td><td>65.01</td><td><b>79.62</b></td><td>67.31</td><td><b>55.75</b></td><td>30.59</td><td><b>25.57</b></td></tr></tbody></table></div>
 </article>
 <article class="study-card" role="tabpanel" id="analysis-2" aria-labelledby="study-2" hidden>
 <h3>Inference strategies <a href="assets/Emotion-o3.pdf#page=8" target="_blank">Table 6 ↗</a></h3>
@@ -110,12 +130,13 @@
 <tr><th scope="row">Audio-only</th><td>73.15</td><td>64.99</td><td>54.86</td><td>67.49</td></tr>
 <tr><th scope="row">Full context</th><td>81.29</td><td>58.22</td><td>58.97</td><td>68.56</td></tr>
 <tr><th scope="row">Seq. CoT</th><td>84.58</td><td>70.38</td><td><b>65.11 </b></td><td>76.11</td></tr>
-<tr><th scope="row">EOI-CoT</th><td><b>85.39</b></td><td><b>77.50</b></td><td>65.01</td><td><b>79.62</b></td></tr></tbody></table></div><p class="fine">Inference ablations (%). EOI-CoT leads in mean emotion score.</p>
+<tr><th scope="row">EOI-CoT</th><td><b>85.39</b></td><td><b>77.50</b></td><td>65.01</td><td><b>79.62</b></td></tr></tbody></table></div>
 </article>
 </div></section>
 <section class="study" id="cases"><div class="wrap">
-<div class="label">Figure 6</div><h2>Qualitative Analysis</h2>
-<a class="diagram" href="assets/cases.png" target="_blank"><img loading="lazy" width="2200" style="height:auto" src="assets/cases.png" alt="Grounded predictions and human labels for two MEG-Bench clips"></a><div class="excerpt"><p>Fig. 6 presents two examples of emotion reasoning with grounded audiovisual primitives. In Fig. 6 (a), Emotion-o3 identifies rich primitives across modalities, temporal intervals, and spatial regions, including an <em>enthusiastic tone</em> near the beginning and a <em>brief smile</em> localized to the mouth region later in the video. The primitives and emotions closely align with the ground-truth annotations, providing support for emotion reasoning.</p><p>In Fig. 6 (b), a <em>trembling voice</em> alone could suggest a negative emotion, introducing ambiguity into emotion inference. By jointly considering <em>smiling</em> and <em>relaxed facial expressions</em>, the model arrives at a positive interpretation consistent with the reference annotations. This case illustrates how multiple primitives help resolve ambiguity in individual cues. Further qualitative discussion is provided in <a href="assets/Emotion-o3.pdf#page=18" target="_blank">§F</a>.</p></div></div></section>
+<h2>Qualitative Analysis</h2>
+<a class="diagram" href="assets/case_study.pdf" target="_blank" rel="noopener"><img src="assets/case_study.svg" width="467.11875" height="245.15534" alt="Emotion-o3 predictions and ground-truth annotations for two MEG-Bench samples"></a>
+</div></section>
 <section id="citation" class="band"><div class="wrap block"><div class="toolbar"><h2>BibTeX</h2><button id="copy" aria-live="polite">Copy BibTeX</button></div>
 <pre id="bib">@misc{zeng2026emotiono3,
   title = {Emotion-o3: Thinking with Emotion Primitives for Multimodal Emotion Reasoning},

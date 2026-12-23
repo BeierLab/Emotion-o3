@@ -257,7 +257,7 @@ header{container-type:inline-size}
 .hero{padding-block:clamp(32px,3vw,48px) 28px}
 h1{font-size:clamp(2.8rem,5vw,5rem)}
 h1 small{font-size:clamp(1.26rem,2.34vw,2.35rem);margin:12px auto 19px}
-.tldr{font-size:clamp(1rem,1.3vw,1.21rem);max-width:870px;text-align:center;margin:0 auto;line-height:1.5;text-wrap:balance}
+.tldr{font-size:clamp(1rem,1.3vw,1.21rem);max-width:1060px;text-align:left;margin:0 auto;line-height:1.55;text-wrap:pretty}
 .tldr strong{color:var(--blue);margin-right:.42em}
 figure{margin:30px auto 0}figure>a{display:block;background:#fff;border-radius:16px;overflow:hidden;padding:10px;cursor:zoom-in}figure img{width:100%;display:block;height:auto}
 figcaption,.demo .fine,.key{font-size:.9rem;color:var(--muted);margin-top:12px}
@@ -390,4 +390,32 @@ video{width:100%;height:100%;display:block;cursor:pointer}
 @media(max-width:740px){
  .film{border-radius:12px}.film .transport{padding:0 2px;gap:1px}
  .film #clock{font-size:.7rem}.film #centerPlay{width:44px;height:44px;font-size:1rem}
+}
+
+/* Paper figures and dataset */
+.diagram img{height:auto}
+.dataset-grid{display:grid;grid-template-columns:1fr 1.12fr;gap:4%;align-items:center;margin:36px 0 42px}
+.dataset-grid .diagram{margin:0;padding:12px}
+.facts article+article{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.facts h3,.phases h3{font-size:1.14rem;line-height:1.3;letter-spacing:-.02em}
+.facts p,.phases p{font-size:1rem;line-height:1.5;margin-top:7px;text-wrap:pretty}
+#comparison{margin-bottom:16px}
+#benchmark .scroll{background:var(--bg-cell);border:1px solid var(--line);border-radius:16px}
+#benchmark table{margin:0;white-space:nowrap;border-collapse:separate;border-spacing:0}
+#benchmark :is(th,td){font-size:.9rem;padding:11px 9px;text-align:center}
+#benchmark tr:first-child th:first-child,#benchmark tbody th{text-align:left;position:sticky;left:0;background:var(--bg-cell);border-right:1px solid var(--line)}
+#benchmark .ours th{background:var(--ice)}
+#benchmark .ours{font-weight:650}
+#benchmark tbody tr:last-child>*{border-bottom:0}
+#benchmark [aria-label="No"]{color:var(--muted)}
+.phases{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+.phases article{padding:24px;background:var(--surface);border-radius:18px}
+.phases span{color:var(--blue);font-variant-numeric:tabular-nums;margin-right:6px}
+#method h2,#ablations h2{font-size:clamp(1.8rem,3.6vw,3rem);line-height:1.14;overflow-wrap:anywhere}
+#results h2{font-size:clamp(2.1rem,4vw,3.55rem)}
+@media(max-width:850px){
+ .dataset-grid,.phases{grid-template-columns:1fr;gap:18px;margin-top:24px}
+ .dataset-grid .diagram{max-width:610px;margin:auto}
+ .phases article{padding:18px}
+ #benchmark :is(th,td){font-size:.81rem}
 }

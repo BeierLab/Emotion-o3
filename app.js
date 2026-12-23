@@ -39,8 +39,6 @@ video.onseeked=updateMovie;
 center.onclick=play.onclick=toggle;
 video.onclick=()=>{if(!video.controls)toggle()};
 range.oninput=()=>{center.hidden=true;video.currentTime=+range.value;updateMovie()};
-function jumpTo(t){video.currentTime=t;startMovie()}
-$('figcaption a').onclick=()=>jumpTo(0);
 $('#sound').onclick=()=>{video.muted=!video.muted};
 video.onvolumechange=()=>{$('#sound').setAttribute('aria-label',video.muted?'Unmute audio':'Mute audio');$('#volume').setAttribute('d',video.muted?'M16 9l6 6m0-6-6 6':'M16 8q4 4 0 8m3-11q7 7 0 14')};
 $('#expand').onclick=async()=>{
