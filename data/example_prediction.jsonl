@@ -1,0 +1,1 @@
+{"id":"demo","prediction":"<think><vis_evi>[smile]([0s, 1s] (20, 20, 40, 40) at 0.4s)</vis_evi> <aud_evi>[laugh]([0s, 0.5s])</aud_evi></think>\n<answer>[joy]</answer>"}

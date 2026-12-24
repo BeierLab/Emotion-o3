@@ -1,0 +1,1 @@
+{"id":"demo","video":"example/video/demo.mp4","audio_path":"example/audio/demo.wav","openset":["joy"],"evidence":[{"text":"smile","modality":"visual","start":0.0,"end":1.0,"at_time":0.4,"bbox":[20,20,40,40],"keyframes":[]},{"text":"laugh","modality":"audio","start":0.0,"end":0.5,"at_time":0.25,"bbox":null,"keyframes":[]}]
